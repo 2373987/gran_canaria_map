@@ -5,6 +5,7 @@
     <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
     
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
 
 html, body {
     margin: 0;
@@ -12,19 +13,20 @@ html, body {
     width: 100%;
     height: 100%;
     background: #07152e;
-    font-family: -apple-system, BlinkMacSystemFont,
-                 Arial, sans-serif;
+    font-family: 'Nunito', sans-serif;
 }
 
 /* Dark ocean and green terrain styling */
 .leaflet-tile-pane {
-    filter: saturate(85%)
-            brightness(105%)
-            contrast(95%);
+    filter: sepia(22%)
+            saturate(145%)
+            hue-rotate(-18deg)
+            brightness(110%)
+            contrast(92%);
 }
 
 .leaflet-container {
-    background: #101e42 !important;
+    background: #ffd9d2 !important;
 }
 
 /* White circular emoji pins */
@@ -97,7 +99,7 @@ html, body {
 
 .popup-button {
     display: block;
-    background: #1677ff;
+    background: #ff8f8f;
     color: white !important;
     padding: 12px;
     border-radius: 12px;
@@ -107,9 +109,8 @@ html, body {
 }
 
 .direction-button {
-    background: #16865b;
+    background: #ffb36b;
 }
-
 /* Location name on hover */
 .leaflet-tooltip {
     background: rgba(10, 20, 40, 0.9);
@@ -121,9 +122,10 @@ html, body {
 }
 
 /* Map controls */
-.leaflet-bar {
-    border: none !important;
-    box-shadow: 0 4px 15px #0004 !important;
+.leaflet-bar a {
+    background-color: #fff1f4 !important;
+    color: #8c4a5d !important;
+    border-color: #f4c7cf !important;
 }
 
 .leaflet-bar a {
@@ -139,26 +141,29 @@ html, body {
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
-    color: #24465b;
-    border: 1px solid #ffffff;
+    background: linear-gradient(135deg, rgba(255, 214, 224, 0.96), rgba(255, 185, 120, 0.96));
+    color: #7a3149;
+    border: 1px solid rgba(255,255,255,0.8);
     border-radius: 24px;
     padding: 14px 24px;
     text-align: center;
     pointer-events: none;
-    box-shadow: 0 5px 20px #0002;
+    box-shadow: 0 8px 24px rgba(199, 102, 99, 0.22);
     backdrop-filter: blur(15px);
     white-space: nowrap;
 }
 
 .map-heading h2 {
-    font-size: 20px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
     margin: 0;
 }
 
 .map-heading p {
     font-size: 11px;
-    color: #64748b;    
+    color: #965d67;    
     margin: 5px 0 0;
 }
 
@@ -168,15 +173,15 @@ html, body {
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
-    color: #24465b;
+    background: linear-gradient(135deg, rgba(255, 224, 230, 0.96), rgba(255, 197, 135, 0.96));
+    color: #7a3149;
     border-radius: 30px;
     padding: 10px 18px;
     font-size: 12px;
     pointer-events: none;
     white-space: nowrap;
+    box-shadow: 0 8px 18px rgba(199, 102, 99, 0.16);
 }
-
 @media(max-width: 600px) {
 
     .emoji-pin {
@@ -193,7 +198,19 @@ html, body {
         padding: 10px 15px;
     }
 }
+.popup-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+}
 
+.map-heading p,
+.map-hint,
+.popup-description,
+.popup-button,
+.leaflet-tooltip {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+}
 </style>
     <title>Gran Canaria Holiday Map</title>
     <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -209,7 +226,7 @@ html, body {
             <meta name="viewport" content="width=device-width,
                 initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
             <style>
-                #map_ba0377d3dd5982f9fa24f63796715220 {
+                #map_3e3f1d04ce57192a9b9d047df3776711 {
                     position: relative;
                     width: 100.0vw;
                     height: 100.0vh;
@@ -462,14 +479,14 @@ html, body {
     Tap any icon to explore a location
 </div>
     
-            <div class="folium-map" id="map_ba0377d3dd5982f9fa24f63796715220" ></div>
+            <div class="folium-map" id="map_3e3f1d04ce57192a9b9d047df3776711" ></div>
         
 </body>
 <script>
     
     
-            var map_ba0377d3dd5982f9fa24f63796715220 = L.map(
-                "map_ba0377d3dd5982f9fa24f63796715220",
+            var map_3e3f1d04ce57192a9b9d047df3776711 = L.map(
+                "map_3e3f1d04ce57192a9b9d047df3776711",
                 {
                     center: [27.96, -15.6],
                     crs: L.CRS.EPSG3857,
@@ -481,13 +498,13 @@ html, body {
 
                 }
             );
-            L.control.scale().addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            L.control.scale().addTo(map_3e3f1d04ce57192a9b9d047df3776711);
 
             
 
         
     
-            var tile_layer_0d9a5f4385f6069617235838081f9d99 = L.tileLayer(
+            var tile_layer_f3a3c75202ed151d556fcc31bd23bf26 = L.tileLayer(
                 "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
                 {
   "minZoom": 0,
@@ -504,17 +521,17 @@ html, body {
             );
         
     
-            tile_layer_0d9a5f4385f6069617235838081f9d99.addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            tile_layer_f3a3c75202ed151d556fcc31bd23bf26.addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var marker_462ce5aff52fe37eb3c72aed847fd33c = L.marker(
+            var marker_0f15ff72d4ccd47d8820ff0d40de742f = L.marker(
                 [27.7695, -15.544],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_4586d4c38b8f1e6b8f69ab535fd82292 = L.divIcon({
+            var div_icon_e82eb185e31ca993b68b23eb67093b5e = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin hotel-pin\"\u003e\n            \ud83c\udfe8\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -523,24 +540,24 @@ html, body {
 });
         
     
-        var popup_44da1a5f68a59fb5234555c0e381283c = L.popup({
+        var popup_0503740dd1abf1a62c20d33d1f7a1a46 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_72a7a15fa3d7afeeee65ef6262d29a08 = $(`<div id="html_72a7a15fa3d7afeeee65ef6262d29a08" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏨             </div>              <div class="popup-title">                 San Agustín             </div>              <div class="popup-description">                 Our all-inclusive holiday base.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=San+Agust%C3%ADn%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.7695,-15.544"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_44da1a5f68a59fb5234555c0e381283c.setContent(html_72a7a15fa3d7afeeee65ef6262d29a08);
+                var html_203ffb73fdeda2aa6d7aa3f85a9e3558 = $(`<div id="html_203ffb73fdeda2aa6d7aa3f85a9e3558" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏨             </div>              <div class="popup-title">                 San Agustín             </div>              <div class="popup-description">                 Our all-inclusive holiday base.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=San+Agust%C3%ADn%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=San+Agust%C3%ADn%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_0503740dd1abf1a62c20d33d1f7a1a46.setContent(html_203ffb73fdeda2aa6d7aa3f85a9e3558);
             
         
 
-        marker_462ce5aff52fe37eb3c72aed847fd33c.bindPopup(popup_44da1a5f68a59fb5234555c0e381283c)
+        marker_0f15ff72d4ccd47d8820ff0d40de742f.bindPopup(popup_0503740dd1abf1a62c20d33d1f7a1a46)
         ;
 
         
     
     
-            marker_462ce5aff52fe37eb3c72aed847fd33c.bindTooltip(
+            marker_0f15ff72d4ccd47d8820ff0d40de742f.bindTooltip(
                 `<div>
                      San Agustín
                  </div>`,
@@ -552,7 +569,7 @@ html, body {
         
     
                 {
-                    const element = marker_462ce5aff52fe37eb3c72aed847fd33c.getElement();
+                    const element = marker_0f15ff72d4ccd47d8820ff0d40de742f.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -560,17 +577,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_462ce5aff52fe37eb3c72aed847fd33c.setIcon(div_icon_4586d4c38b8f1e6b8f69ab535fd82292);
+                marker_0f15ff72d4ccd47d8820ff0d40de742f.setIcon(div_icon_e82eb185e31ca993b68b23eb67093b5e);
             
     
-            var marker_a98eeb6d125cb54856491bd7645f4e83 = L.marker(
+            var marker_79218eb47c4cdbd521fc70b4d6e0b6b9 = L.marker(
                 [27.9319, -15.3866],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_92c705e0836a3dee4d0f655e789e0733 = L.divIcon({
+            var div_icon_3cd3bb75fbf6b711ef6bc5d7f745eaab = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \u2708\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -579,24 +596,24 @@ html, body {
 });
         
     
-        var popup_4b451db43cff81ba13429fd74ace1326 = L.popup({
+        var popup_30355a941e935d37e490e70cb1dc079a = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_56cfc225ff20d0d31fe1605cdaadee1b = $(`<div id="html_56cfc225ff20d0d31fe1605cdaadee1b" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 ✈️             </div>              <div class="popup-title">                 Gran Canaria Airport             </div>              <div class="popup-description">                 Arrival and departure airport.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Gran+Canaria+Airport%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.9319,-15.3866"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_4b451db43cff81ba13429fd74ace1326.setContent(html_56cfc225ff20d0d31fe1605cdaadee1b);
+                var html_6c1885c574557d42cc075b9bfb3d3fb7 = $(`<div id="html_6c1885c574557d42cc075b9bfb3d3fb7" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 ✈️             </div>              <div class="popup-title">                 Gran Canaria Airport             </div>              <div class="popup-description">                 Arrival and departure airport.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Gran+Canaria+Airport%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Gran+Canaria+Airport%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_30355a941e935d37e490e70cb1dc079a.setContent(html_6c1885c574557d42cc075b9bfb3d3fb7);
             
         
 
-        marker_a98eeb6d125cb54856491bd7645f4e83.bindPopup(popup_4b451db43cff81ba13429fd74ace1326)
+        marker_79218eb47c4cdbd521fc70b4d6e0b6b9.bindPopup(popup_30355a941e935d37e490e70cb1dc079a)
         ;
 
         
     
     
-            marker_a98eeb6d125cb54856491bd7645f4e83.bindTooltip(
+            marker_79218eb47c4cdbd521fc70b4d6e0b6b9.bindTooltip(
                 `<div>
                      Gran Canaria Airport
                  </div>`,
@@ -608,7 +625,7 @@ html, body {
         
     
                 {
-                    const element = marker_a98eeb6d125cb54856491bd7645f4e83.getElement();
+                    const element = marker_79218eb47c4cdbd521fc70b4d6e0b6b9.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -616,17 +633,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_a98eeb6d125cb54856491bd7645f4e83.setIcon(div_icon_92c705e0836a3dee4d0f655e789e0733);
+                marker_79218eb47c4cdbd521fc70b4d6e0b6b9.setIcon(div_icon_3cd3bb75fbf6b711ef6bc5d7f745eaab);
             
     
-            var marker_ddd79a723ee96c02d85b16cc6e7f66d2 = L.marker(
+            var marker_71ed80ef655061e217c04b065cb5cec0 = L.marker(
                 [27.7434, -15.5768],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_af704b5a433671d74d1066f801727af8 = L.divIcon({
+            var div_icon_da13a50927b38190909fbbf1b3352680 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udfdc\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -635,24 +652,24 @@ html, body {
 });
         
     
-        var popup_02db9980ad57980de7bc764c4510cd64 = L.popup({
+        var popup_15ac36b655a4184b987bc5e9af533317 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_1946d4c2d81da531f91759afdf40401a = $(`<div id="html_1946d4c2d81da531f91759afdf40401a" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏜️             </div>              <div class="popup-title">                 Maspalomas Dunes             </div>              <div class="popup-description">                 Golden sand dunes, camel rides and sunset photos.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Maspalomas+Dunes%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.7434,-15.5768"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_02db9980ad57980de7bc764c4510cd64.setContent(html_1946d4c2d81da531f91759afdf40401a);
+                var html_64d611b1ed73034619d3378c737bd2fb = $(`<div id="html_64d611b1ed73034619d3378c737bd2fb" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏜️             </div>              <div class="popup-title">                 Maspalomas Dunes             </div>              <div class="popup-description">                 Golden sand dunes, camel rides and sunset photos.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Maspalomas+Dunes%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Maspalomas+Dunes%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_15ac36b655a4184b987bc5e9af533317.setContent(html_64d611b1ed73034619d3378c737bd2fb);
             
         
 
-        marker_ddd79a723ee96c02d85b16cc6e7f66d2.bindPopup(popup_02db9980ad57980de7bc764c4510cd64)
+        marker_71ed80ef655061e217c04b065cb5cec0.bindPopup(popup_15ac36b655a4184b987bc5e9af533317)
         ;
 
         
     
     
-            marker_ddd79a723ee96c02d85b16cc6e7f66d2.bindTooltip(
+            marker_71ed80ef655061e217c04b065cb5cec0.bindTooltip(
                 `<div>
                      Maspalomas Dunes
                  </div>`,
@@ -664,7 +681,7 @@ html, body {
         
     
                 {
-                    const element = marker_ddd79a723ee96c02d85b16cc6e7f66d2.getElement();
+                    const element = marker_71ed80ef655061e217c04b065cb5cec0.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -672,17 +689,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_ddd79a723ee96c02d85b16cc6e7f66d2.setIcon(div_icon_af704b5a433671d74d1066f801727af8);
+                marker_71ed80ef655061e217c04b065cb5cec0.setIcon(div_icon_da13a50927b38190909fbbf1b3352680);
             
     
-            var marker_6fa24aa83ee025f37ed0b5f683dc231b = L.marker(
+            var marker_98fe1beb967e2379e8f5e8f53702d17e = L.marker(
                 [27.7354, -15.5996],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_674f621ee80ab551fddee58675177952 = L.divIcon({
+            var div_icon_97b553b4b8f96e23697d9b801a2f1243 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83d\udcf8\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -691,24 +708,24 @@ html, body {
 });
         
     
-        var popup_7748d1320b3b929342fc141eaeba265b = L.popup({
+        var popup_cf6003e25b1dd1be148800ce7c2b4a6a = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_149e561ae0d607722634b058a3c93893 = $(`<div id="html_149e561ae0d607722634b058a3c93893" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 📸             </div>              <div class="popup-title">                 Maspalomas Lighthouse             </div>              <div class="popup-description">                 Beautiful coastal walks and sunset photography.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Maspalomas+Lighthouse%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.7354,-15.5996"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_7748d1320b3b929342fc141eaeba265b.setContent(html_149e561ae0d607722634b058a3c93893);
+                var html_638893f2311c65ab2d1e56bc580fbfd7 = $(`<div id="html_638893f2311c65ab2d1e56bc580fbfd7" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 📸             </div>              <div class="popup-title">                 Maspalomas Lighthouse             </div>              <div class="popup-description">                 Beautiful coastal walks and sunset photography.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Maspalomas+Lighthouse%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Maspalomas+Lighthouse%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_cf6003e25b1dd1be148800ce7c2b4a6a.setContent(html_638893f2311c65ab2d1e56bc580fbfd7);
             
         
 
-        marker_6fa24aa83ee025f37ed0b5f683dc231b.bindPopup(popup_7748d1320b3b929342fc141eaeba265b)
+        marker_98fe1beb967e2379e8f5e8f53702d17e.bindPopup(popup_cf6003e25b1dd1be148800ce7c2b4a6a)
         ;
 
         
     
     
-            marker_6fa24aa83ee025f37ed0b5f683dc231b.bindTooltip(
+            marker_98fe1beb967e2379e8f5e8f53702d17e.bindTooltip(
                 `<div>
                      Maspalomas Lighthouse
                  </div>`,
@@ -720,7 +737,7 @@ html, body {
         
     
                 {
-                    const element = marker_6fa24aa83ee025f37ed0b5f683dc231b.getElement();
+                    const element = marker_98fe1beb967e2379e8f5e8f53702d17e.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -728,17 +745,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_6fa24aa83ee025f37ed0b5f683dc231b.setIcon(div_icon_674f621ee80ab551fddee58675177952);
+                marker_98fe1beb967e2379e8f5e8f53702d17e.setIcon(div_icon_97b553b4b8f96e23697d9b801a2f1243);
             
     
-            var marker_8cfa43e72536b04c334ff969b633c167 = L.marker(
+            var marker_2bd901b35f067077354a7bb634d542a1 = L.marker(
                 [27.7565, -15.5788],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_aedf1cc1feeb438efea556a66c301134 = L.divIcon({
+            var div_icon_5e79eeb406f257c62c273d606ce5c60b = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udfb6\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -747,24 +764,24 @@ html, body {
 });
         
     
-        var popup_a58e2fd0d6d5e527b6681f76fa61a44c = L.popup({
+        var popup_ca31c890abb17a6b67716c9b1a733f8a = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_f9e0a1fb3f3089250a1a0fef70d53ca6 = $(`<div id="html_f9e0a1fb3f3089250a1a0fef70d53ca6" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🎶             </div>              <div class="popup-title">                 Yumbo Centre             </div>              <div class="popup-description">                 Nightlife, bars, clubs and entertainment.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Yumbo+Centre%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.7565,-15.5788"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_a58e2fd0d6d5e527b6681f76fa61a44c.setContent(html_f9e0a1fb3f3089250a1a0fef70d53ca6);
+                var html_f1ae11195ffe235a5b18c12e5009200c = $(`<div id="html_f1ae11195ffe235a5b18c12e5009200c" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🎶             </div>              <div class="popup-title">                 Yumbo Centre             </div>              <div class="popup-description">                 Nightlife, bars, clubs and entertainment.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Yumbo+Centre%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Yumbo+Centre%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_ca31c890abb17a6b67716c9b1a733f8a.setContent(html_f1ae11195ffe235a5b18c12e5009200c);
             
         
 
-        marker_8cfa43e72536b04c334ff969b633c167.bindPopup(popup_a58e2fd0d6d5e527b6681f76fa61a44c)
+        marker_2bd901b35f067077354a7bb634d542a1.bindPopup(popup_ca31c890abb17a6b67716c9b1a733f8a)
         ;
 
         
     
     
-            marker_8cfa43e72536b04c334ff969b633c167.bindTooltip(
+            marker_2bd901b35f067077354a7bb634d542a1.bindTooltip(
                 `<div>
                      Yumbo Centre
                  </div>`,
@@ -776,7 +793,7 @@ html, body {
         
     
                 {
-                    const element = marker_8cfa43e72536b04c334ff969b633c167.getElement();
+                    const element = marker_2bd901b35f067077354a7bb634d542a1.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -784,17 +801,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_8cfa43e72536b04c334ff969b633c167.setIcon(div_icon_aedf1cc1feeb438efea556a66c301134);
+                marker_2bd901b35f067077354a7bb634d542a1.setIcon(div_icon_5e79eeb406f257c62c273d606ce5c60b);
             
     
-            var marker_ad58e0851d364ed23b82ee3f30f4ae1e = L.marker(
+            var marker_c5936fedc6d874f778fb292cfc74de17 = L.marker(
                 [28.1007, -15.4147],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_e98b8767504bd19d84a01786f5a3cc67 = L.divIcon({
+            var div_icon_cdaebc7fbbdd9f4dcd1f0d271acd952a = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udfdb\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -803,24 +820,24 @@ html, body {
 });
         
     
-        var popup_c0d54aa405055482b3968a04c919e884 = L.popup({
+        var popup_bbe72e7e732987c15f612b3b55044366 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_5c244cd1ae0c08266047d198ce55ef9e = $(`<div id="html_5c244cd1ae0c08266047d198ce55ef9e" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏛️             </div>              <div class="popup-title">                 Vegueta Old Town             </div>              <div class="popup-description">                 Historic streets, architecture and Spanish culture.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Vegueta+Old+Town%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=28.1007,-15.4147"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_c0d54aa405055482b3968a04c919e884.setContent(html_5c244cd1ae0c08266047d198ce55ef9e);
+                var html_1366a9a6c5089e2ec582abf59a428283 = $(`<div id="html_1366a9a6c5089e2ec582abf59a428283" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏛️             </div>              <div class="popup-title">                 Vegueta Old Town             </div>              <div class="popup-description">                 Historic streets, architecture and Spanish culture.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Vegueta+Old+Town%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Vegueta+Old+Town%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_bbe72e7e732987c15f612b3b55044366.setContent(html_1366a9a6c5089e2ec582abf59a428283);
             
         
 
-        marker_ad58e0851d364ed23b82ee3f30f4ae1e.bindPopup(popup_c0d54aa405055482b3968a04c919e884)
+        marker_c5936fedc6d874f778fb292cfc74de17.bindPopup(popup_bbe72e7e732987c15f612b3b55044366)
         ;
 
         
     
     
-            marker_ad58e0851d364ed23b82ee3f30f4ae1e.bindTooltip(
+            marker_c5936fedc6d874f778fb292cfc74de17.bindTooltip(
                 `<div>
                      Vegueta Old Town
                  </div>`,
@@ -832,7 +849,7 @@ html, body {
         
     
                 {
-                    const element = marker_ad58e0851d364ed23b82ee3f30f4ae1e.getElement();
+                    const element = marker_c5936fedc6d874f778fb292cfc74de17.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -840,17 +857,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_ad58e0851d364ed23b82ee3f30f4ae1e.setIcon(div_icon_e98b8767504bd19d84a01786f5a3cc67);
+                marker_c5936fedc6d874f778fb292cfc74de17.setIcon(div_icon_cdaebc7fbbdd9f4dcd1f0d271acd952a);
             
     
-            var marker_6f3651b13a717e5ffbdbe4fd24667bd4 = L.marker(
+            var marker_e5548aaa8ec4fd7feeadb54c807e94db = L.marker(
                 [28.1068, -15.4176],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_6c527da2b61e38bd601d2726c7fa1edb = L.divIcon({
+            var div_icon_f600d78924eeaf00cdcecbdb1adf0a13 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83d\udecd\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -859,24 +876,24 @@ html, body {
 });
         
     
-        var popup_8a93823fe893de41038192b12341e9e9 = L.popup({
+        var popup_16c0c83bc17d5461f3968ea80b8b0f70 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_08bf005724fa37e1f47c7cf8b5277f52 = $(`<div id="html_08bf005724fa37e1f47c7cf8b5277f52" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🛍️             </div>              <div class="popup-title">                 Calle Triana             </div>              <div class="popup-description">                 Shopping and colourful pedestrian streets.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Calle+Triana%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=28.1068,-15.4176"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_8a93823fe893de41038192b12341e9e9.setContent(html_08bf005724fa37e1f47c7cf8b5277f52);
+                var html_b99f6cf3e7e5069a6fb08bda53a2b50c = $(`<div id="html_b99f6cf3e7e5069a6fb08bda53a2b50c" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🛍️             </div>              <div class="popup-title">                 Calle Triana             </div>              <div class="popup-description">                 Shopping and colourful pedestrian streets.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Calle+Triana%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Calle+Triana%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_16c0c83bc17d5461f3968ea80b8b0f70.setContent(html_b99f6cf3e7e5069a6fb08bda53a2b50c);
             
         
 
-        marker_6f3651b13a717e5ffbdbe4fd24667bd4.bindPopup(popup_8a93823fe893de41038192b12341e9e9)
+        marker_e5548aaa8ec4fd7feeadb54c807e94db.bindPopup(popup_16c0c83bc17d5461f3968ea80b8b0f70)
         ;
 
         
     
     
-            marker_6f3651b13a717e5ffbdbe4fd24667bd4.bindTooltip(
+            marker_e5548aaa8ec4fd7feeadb54c807e94db.bindTooltip(
                 `<div>
                      Calle Triana
                  </div>`,
@@ -888,7 +905,7 @@ html, body {
         
     
                 {
-                    const element = marker_6f3651b13a717e5ffbdbe4fd24667bd4.getElement();
+                    const element = marker_e5548aaa8ec4fd7feeadb54c807e94db.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -896,17 +913,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_6f3651b13a717e5ffbdbe4fd24667bd4.setIcon(div_icon_6c527da2b61e38bd601d2726c7fa1edb);
+                marker_e5548aaa8ec4fd7feeadb54c807e94db.setIcon(div_icon_f600d78924eeaf00cdcecbdb1adf0a13);
             
     
-            var marker_8d3ee3153aae79014eb3794e307e6fad = L.marker(
+            var marker_4e9ec98c85e68e03abd233890bd54906 = L.marker(
                 [28.1398, -15.4362],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_74fc29fdeacfad07877ff2f415ee1bf9 = L.divIcon({
+            var div_icon_81e919cad275b85285c60f7f405a63c5 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udfd6\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -915,24 +932,24 @@ html, body {
 });
         
     
-        var popup_f7ed45a2c469d515b0782675169b4714 = L.popup({
+        var popup_67701ec9b7b7daf6ea6b522649ff8ca7 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_125565a990b18e83d40e25a1e6c5c0c4 = $(`<div id="html_125565a990b18e83d40e25a1e6c5c0c4" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏖️             </div>              <div class="popup-title">                 Las Canteras Beach             </div>              <div class="popup-description">                 Beautiful city beach and beachfront promenade.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Las+Canteras+Beach%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=28.1398,-15.4362"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_f7ed45a2c469d515b0782675169b4714.setContent(html_125565a990b18e83d40e25a1e6c5c0c4);
+                var html_e37b232217f12887573da8bcb2a3f5f8 = $(`<div id="html_e37b232217f12887573da8bcb2a3f5f8" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏖️             </div>              <div class="popup-title">                 Las Canteras Beach             </div>              <div class="popup-description">                 Beautiful city beach and beachfront promenade.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Las+Canteras+Beach%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Las+Canteras+Beach%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_67701ec9b7b7daf6ea6b522649ff8ca7.setContent(html_e37b232217f12887573da8bcb2a3f5f8);
             
         
 
-        marker_8d3ee3153aae79014eb3794e307e6fad.bindPopup(popup_f7ed45a2c469d515b0782675169b4714)
+        marker_4e9ec98c85e68e03abd233890bd54906.bindPopup(popup_67701ec9b7b7daf6ea6b522649ff8ca7)
         ;
 
         
     
     
-            marker_8d3ee3153aae79014eb3794e307e6fad.bindTooltip(
+            marker_4e9ec98c85e68e03abd233890bd54906.bindTooltip(
                 `<div>
                      Las Canteras Beach
                  </div>`,
@@ -944,7 +961,7 @@ html, body {
         
     
                 {
-                    const element = marker_8d3ee3153aae79014eb3794e307e6fad.getElement();
+                    const element = marker_4e9ec98c85e68e03abd233890bd54906.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -952,17 +969,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_8d3ee3153aae79014eb3794e307e6fad.setIcon(div_icon_74fc29fdeacfad07877ff2f415ee1bf9);
+                marker_4e9ec98c85e68e03abd233890bd54906.setIcon(div_icon_81e919cad275b85285c60f7f405a63c5);
             
     
-            var marker_c4248df8596aa2a9ca41a54baabe128e = L.marker(
+            var marker_f7c1dc8665209fc0931ab7ab8307dd14 = L.marker(
                 [28.1407, -15.4316],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_8b6033d5010fd50e4e642236ce78f661 = L.divIcon({
+            var div_icon_94252a0519daa8311dce99f8ef19fa26 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udf84\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -971,24 +988,24 @@ html, body {
 });
         
     
-        var popup_668889757fe2c06128a468185b2b76fc = L.popup({
+        var popup_a4ec74f4c80b8a85f72177c39e6dcedc = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_e509bdf8112a13b13f684baa6ffbac7e = $(`<div id="html_e509bdf8112a13b13f684baa6ffbac7e" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🎄             </div>              <div class="popup-title">                 Santa Catalina Christmas Market             </div>              <div class="popup-description">                 Festive celebrations, subject to event availability.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Santa+Catalina+Christmas+Market%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=28.1407,-15.4316"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_668889757fe2c06128a468185b2b76fc.setContent(html_e509bdf8112a13b13f684baa6ffbac7e);
+                var html_c6bea529584bf0697b7a210a1f2abff9 = $(`<div id="html_c6bea529584bf0697b7a210a1f2abff9" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🎄             </div>              <div class="popup-title">                 Santa Catalina Christmas Market             </div>              <div class="popup-description">                 Festive celebrations, subject to event availability.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Santa+Catalina+Christmas+Market%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Santa+Catalina+Christmas+Market%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_a4ec74f4c80b8a85f72177c39e6dcedc.setContent(html_c6bea529584bf0697b7a210a1f2abff9);
             
         
 
-        marker_c4248df8596aa2a9ca41a54baabe128e.bindPopup(popup_668889757fe2c06128a468185b2b76fc)
+        marker_f7c1dc8665209fc0931ab7ab8307dd14.bindPopup(popup_a4ec74f4c80b8a85f72177c39e6dcedc)
         ;
 
         
     
     
-            marker_c4248df8596aa2a9ca41a54baabe128e.bindTooltip(
+            marker_f7c1dc8665209fc0931ab7ab8307dd14.bindTooltip(
                 `<div>
                      Santa Catalina Christmas Market
                  </div>`,
@@ -1000,7 +1017,7 @@ html, body {
         
     
                 {
-                    const element = marker_c4248df8596aa2a9ca41a54baabe128e.getElement();
+                    const element = marker_f7c1dc8665209fc0931ab7ab8307dd14.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1008,17 +1025,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_c4248df8596aa2a9ca41a54baabe128e.setIcon(div_icon_8b6033d5010fd50e4e642236ce78f661);
+                marker_f7c1dc8665209fc0931ab7ab8307dd14.setIcon(div_icon_94252a0519daa8311dce99f8ef19fa26);
             
     
-            var marker_8bf639e6bc8c6c0dedf0dbc9bb7953d4 = L.marker(
+            var marker_4e496899ba157a906f97aac8aa9873cc = L.marker(
                 [27.7856, -15.7108],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_c94292c0c284593128d9db37bb287afd = L.divIcon({
+            var div_icon_eaef1e9160cca62365bc82e920e24e62 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83d\udc2c\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -1027,24 +1044,24 @@ html, body {
 });
         
     
-        var popup_70bca12b173f9cce6a9a3784e6cd13da = L.popup({
+        var popup_317a1b2282e6e131478ba2f33fed4314 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_049f75e3d06f26e9bca8364ed20f2f18 = $(`<div id="html_049f75e3d06f26e9bca8364ed20f2f18" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🐬             </div>              <div class="popup-title">                 Puerto Rico             </div>              <div class="popup-description">                 Dolphin watching, boat trips and ocean adventures.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Puerto+Rico%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.7856,-15.7108"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_70bca12b173f9cce6a9a3784e6cd13da.setContent(html_049f75e3d06f26e9bca8364ed20f2f18);
+                var html_9cf457ba6c5ba49cbb4bbea9a7390219 = $(`<div id="html_9cf457ba6c5ba49cbb4bbea9a7390219" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🐬             </div>              <div class="popup-title">                 Puerto Rico             </div>              <div class="popup-description">                 Dolphin watching, boat trips and ocean adventures.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Puerto+Rico%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Puerto+Rico%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_317a1b2282e6e131478ba2f33fed4314.setContent(html_9cf457ba6c5ba49cbb4bbea9a7390219);
             
         
 
-        marker_8bf639e6bc8c6c0dedf0dbc9bb7953d4.bindPopup(popup_70bca12b173f9cce6a9a3784e6cd13da)
+        marker_4e496899ba157a906f97aac8aa9873cc.bindPopup(popup_317a1b2282e6e131478ba2f33fed4314)
         ;
 
         
     
     
-            marker_8bf639e6bc8c6c0dedf0dbc9bb7953d4.bindTooltip(
+            marker_4e496899ba157a906f97aac8aa9873cc.bindTooltip(
                 `<div>
                      Puerto Rico
                  </div>`,
@@ -1056,7 +1073,7 @@ html, body {
         
     
                 {
-                    const element = marker_8bf639e6bc8c6c0dedf0dbc9bb7953d4.getElement();
+                    const element = marker_4e496899ba157a906f97aac8aa9873cc.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1064,17 +1081,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_8bf639e6bc8c6c0dedf0dbc9bb7953d4.setIcon(div_icon_c94292c0c284593128d9db37bb287afd);
+                marker_4e496899ba157a906f97aac8aa9873cc.setIcon(div_icon_eaef1e9160cca62365bc82e920e24e62);
             
     
-            var marker_9b308ed2abb52d7d71c8ce98f20cf33b = L.marker(
+            var marker_4c0e89aa8446b1f1ee0b9aed488449d7 = L.marker(
                 [27.7712, -15.6954],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_5019de3f0c16df288435f83f837e681e = L.divIcon({
+            var div_icon_c6aa1b7ac78ddb4deb604c3918b85bfc = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udfd6\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -1083,24 +1100,24 @@ html, body {
 });
         
     
-        var popup_55e8bce5fc891b875c49553464c445fc = L.popup({
+        var popup_275b0740ad630dd57d76b0a865b240a3 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_7595c9889e753aee48f07a5dcda05418 = $(`<div id="html_7595c9889e753aee48f07a5dcda05418" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏖️             </div>              <div class="popup-title">                 Anfi del Mar             </div>              <div class="popup-description">                 Turquoise water, white sand and water sports.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Anfi+del+Mar%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.7712,-15.6954"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_55e8bce5fc891b875c49553464c445fc.setContent(html_7595c9889e753aee48f07a5dcda05418);
+                var html_ccd23c602ef84f68ba4bb09f618c83b8 = $(`<div id="html_ccd23c602ef84f68ba4bb09f618c83b8" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏖️             </div>              <div class="popup-title">                 Anfi del Mar             </div>              <div class="popup-description">                 Turquoise water, white sand and water sports.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Anfi+del+Mar%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Anfi+del+Mar%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_275b0740ad630dd57d76b0a865b240a3.setContent(html_ccd23c602ef84f68ba4bb09f618c83b8);
             
         
 
-        marker_9b308ed2abb52d7d71c8ce98f20cf33b.bindPopup(popup_55e8bce5fc891b875c49553464c445fc)
+        marker_4c0e89aa8446b1f1ee0b9aed488449d7.bindPopup(popup_275b0740ad630dd57d76b0a865b240a3)
         ;
 
         
     
     
-            marker_9b308ed2abb52d7d71c8ce98f20cf33b.bindTooltip(
+            marker_4c0e89aa8446b1f1ee0b9aed488449d7.bindTooltip(
                 `<div>
                      Anfi del Mar
                  </div>`,
@@ -1112,7 +1129,7 @@ html, body {
         
     
                 {
-                    const element = marker_9b308ed2abb52d7d71c8ce98f20cf33b.getElement();
+                    const element = marker_4c0e89aa8446b1f1ee0b9aed488449d7.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1120,17 +1137,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_9b308ed2abb52d7d71c8ce98f20cf33b.setIcon(div_icon_5019de3f0c16df288435f83f837e681e);
+                marker_4c0e89aa8446b1f1ee0b9aed488449d7.setIcon(div_icon_c6aa1b7ac78ddb4deb604c3918b85bfc);
             
     
-            var marker_7e1b717d9c152e23f4584baf7c3d6ca2 = L.marker(
+            var marker_614239900c1b0b69481178b3ba1af3d8 = L.marker(
                 [27.8868, -15.566],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_4de2cc72a5696ed619c37b703d15b0cc = L.divIcon({
+            var div_icon_30a621c7130d45d8167c9b21b8dcb392 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udfd8\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -1139,24 +1156,24 @@ html, body {
 });
         
     
-        var popup_c6a5563ac71153f8d390a686c7f74e87 = L.popup({
+        var popup_d0e98824a9b51c538e417f01c97e96b0 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_2a43b75ef36483c713b915e922fbfb2b = $(`<div id="html_2a43b75ef36483c713b915e922fbfb2b" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏘️             </div>              <div class="popup-title">                 Fataga             </div>              <div class="popup-description">                 Traditional Canarian mountain village.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Fataga%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.8868,-15.566"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_c6a5563ac71153f8d390a686c7f74e87.setContent(html_2a43b75ef36483c713b915e922fbfb2b);
+                var html_7873570c72c90b3c07ef92711143815c = $(`<div id="html_7873570c72c90b3c07ef92711143815c" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏘️             </div>              <div class="popup-title">                 Fataga             </div>              <div class="popup-description">                 Traditional Canarian mountain village.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Fataga%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Fataga%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_d0e98824a9b51c538e417f01c97e96b0.setContent(html_7873570c72c90b3c07ef92711143815c);
             
         
 
-        marker_7e1b717d9c152e23f4584baf7c3d6ca2.bindPopup(popup_c6a5563ac71153f8d390a686c7f74e87)
+        marker_614239900c1b0b69481178b3ba1af3d8.bindPopup(popup_d0e98824a9b51c538e417f01c97e96b0)
         ;
 
         
     
     
-            marker_7e1b717d9c152e23f4584baf7c3d6ca2.bindTooltip(
+            marker_614239900c1b0b69481178b3ba1af3d8.bindTooltip(
                 `<div>
                      Fataga
                  </div>`,
@@ -1168,7 +1185,7 @@ html, body {
         
     
                 {
-                    const element = marker_7e1b717d9c152e23f4584baf7c3d6ca2.getElement();
+                    const element = marker_614239900c1b0b69481178b3ba1af3d8.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1176,17 +1193,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_7e1b717d9c152e23f4584baf7c3d6ca2.setIcon(div_icon_4de2cc72a5696ed619c37b703d15b0cc);
+                marker_614239900c1b0b69481178b3ba1af3d8.setIcon(div_icon_30a621c7130d45d8167c9b21b8dcb392);
             
     
-            var marker_b157e480bff0d44d73d443dbd1a72b68 = L.marker(
+            var marker_97d26581775cfd34edbc6c25cfaf1c12 = L.marker(
                 [27.9687, -15.6127],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_927954597a4fce653f3f6d8a59efbf93 = L.divIcon({
+            var div_icon_8de0d7bbeeb5aa364ce59dde11492403 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \u26f0\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -1195,24 +1212,24 @@ html, body {
 });
         
     
-        var popup_0ac3ab971dfbbf89870c6e77e4bd6642 = L.popup({
+        var popup_3687fc4916e15fa46b5537618da1ed61 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_3ec04762bd1681cfe7452e4f488073cb = $(`<div id="html_3ec04762bd1681cfe7452e4f488073cb" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 ⛰️             </div>              <div class="popup-title">                 Roque Nublo             </div>              <div class="popup-description">                 Iconic volcanic rock and mountain hiking.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Roque+Nublo%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.9687,-15.6127"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_0ac3ab971dfbbf89870c6e77e4bd6642.setContent(html_3ec04762bd1681cfe7452e4f488073cb);
+                var html_2676432fe371530be55950ee9ce7573d = $(`<div id="html_2676432fe371530be55950ee9ce7573d" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 ⛰️             </div>              <div class="popup-title">                 Roque Nublo             </div>              <div class="popup-description">                 Iconic volcanic rock and mountain hiking.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Roque+Nublo%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Roque+Nublo%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_3687fc4916e15fa46b5537618da1ed61.setContent(html_2676432fe371530be55950ee9ce7573d);
             
         
 
-        marker_b157e480bff0d44d73d443dbd1a72b68.bindPopup(popup_0ac3ab971dfbbf89870c6e77e4bd6642)
+        marker_97d26581775cfd34edbc6c25cfaf1c12.bindPopup(popup_3687fc4916e15fa46b5537618da1ed61)
         ;
 
         
     
     
-            marker_b157e480bff0d44d73d443dbd1a72b68.bindTooltip(
+            marker_97d26581775cfd34edbc6c25cfaf1c12.bindTooltip(
                 `<div>
                      Roque Nublo
                  </div>`,
@@ -1224,7 +1241,7 @@ html, body {
         
     
                 {
-                    const element = marker_b157e480bff0d44d73d443dbd1a72b68.getElement();
+                    const element = marker_97d26581775cfd34edbc6c25cfaf1c12.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1232,17 +1249,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_b157e480bff0d44d73d443dbd1a72b68.setIcon(div_icon_927954597a4fce653f3f6d8a59efbf93);
+                marker_97d26581775cfd34edbc6c25cfaf1c12.setIcon(div_icon_8de0d7bbeeb5aa364ce59dde11492403);
             
     
-            var marker_648b1654707df16b13de9017e08e3e29 = L.marker(
+            var marker_cccbd6edb10744843afa432129b0abf1 = L.marker(
                 [27.9956, -15.615],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_fbf31118fc11980dbcfe7ef1ef27784a = L.divIcon({
+            var div_icon_26e3c8005cb7c2729c6a774c6014d028 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udfd8\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -1251,24 +1268,24 @@ html, body {
 });
         
     
-        var popup_97b4c76b53c128235f40274d7e348e4f = L.popup({
+        var popup_134f46fb0b6c8794249a8b6070f8a0f6 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_e8408f67b2d6241476eb64ac406fd043 = $(`<div id="html_e8408f67b2d6241476eb64ac406fd043" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏘️             </div>              <div class="popup-title">                 Tejeda             </div>              <div class="popup-description">                 Picturesque mountain village and scenic views.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Tejeda%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.9956,-15.615"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_97b4c76b53c128235f40274d7e348e4f.setContent(html_e8408f67b2d6241476eb64ac406fd043);
+                var html_56ee9ae240cc49385f618cd297a31dc9 = $(`<div id="html_56ee9ae240cc49385f618cd297a31dc9" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏘️             </div>              <div class="popup-title">                 Tejeda             </div>              <div class="popup-description">                 Picturesque mountain village and scenic views.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Tejeda%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Tejeda%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_134f46fb0b6c8794249a8b6070f8a0f6.setContent(html_56ee9ae240cc49385f618cd297a31dc9);
             
         
 
-        marker_648b1654707df16b13de9017e08e3e29.bindPopup(popup_97b4c76b53c128235f40274d7e348e4f)
+        marker_cccbd6edb10744843afa432129b0abf1.bindPopup(popup_134f46fb0b6c8794249a8b6070f8a0f6)
         ;
 
         
     
     
-            marker_648b1654707df16b13de9017e08e3e29.bindTooltip(
+            marker_cccbd6edb10744843afa432129b0abf1.bindTooltip(
                 `<div>
                      Tejeda
                  </div>`,
@@ -1280,7 +1297,7 @@ html, body {
         
     
                 {
-                    const element = marker_648b1654707df16b13de9017e08e3e29.getElement();
+                    const element = marker_cccbd6edb10744843afa432129b0abf1.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1288,17 +1305,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_648b1654707df16b13de9017e08e3e29.setIcon(div_icon_fbf31118fc11980dbcfe7ef1ef27784a);
+                marker_cccbd6edb10744843afa432129b0abf1.setIcon(div_icon_26e3c8005cb7c2729c6a774c6014d028);
             
     
-            var marker_993db6ef1e16665694d2a8eb2d138455 = L.marker(
+            var marker_0df17b31e80156af843cbb69b944a951 = L.marker(
                 [27.9625, -15.5718],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_1b3e571cfb6c0c7be98b538693154c3a = L.divIcon({
+            var div_icon_4de7a475ec0a652a25fd8182c23da83d = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \u26f0\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -1307,24 +1324,24 @@ html, body {
 });
         
     
-        var popup_4ab4d4e4967fcefb45870515d4233360 = L.popup({
+        var popup_01a5f8e02a04b2fe60081a3b909b0eb6 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_b3e6798f7f3d6d1323ec50a77b9134f6 = $(`<div id="html_b3e6798f7f3d6d1323ec50a77b9134f6" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 ⛰️             </div>              <div class="popup-title">                 Pico de las Nieves             </div>              <div class="popup-description">                 Spectacular mountain viewpoints above the clouds.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Pico+de+las+Nieves%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.9625,-15.5718"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_4ab4d4e4967fcefb45870515d4233360.setContent(html_b3e6798f7f3d6d1323ec50a77b9134f6);
+                var html_63f3f88fdbed18c56073fb82ab606cc3 = $(`<div id="html_63f3f88fdbed18c56073fb82ab606cc3" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 ⛰️             </div>              <div class="popup-title">                 Pico de las Nieves             </div>              <div class="popup-description">                 Spectacular mountain viewpoints above the clouds.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Pico+de+las+Nieves%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Pico+de+las+Nieves%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_01a5f8e02a04b2fe60081a3b909b0eb6.setContent(html_63f3f88fdbed18c56073fb82ab606cc3);
             
         
 
-        marker_993db6ef1e16665694d2a8eb2d138455.bindPopup(popup_4ab4d4e4967fcefb45870515d4233360)
+        marker_0df17b31e80156af843cbb69b944a951.bindPopup(popup_01a5f8e02a04b2fe60081a3b909b0eb6)
         ;
 
         
     
     
-            marker_993db6ef1e16665694d2a8eb2d138455.bindTooltip(
+            marker_0df17b31e80156af843cbb69b944a951.bindTooltip(
                 `<div>
                      Pico de las Nieves
                  </div>`,
@@ -1336,7 +1353,7 @@ html, body {
         
     
                 {
-                    const element = marker_993db6ef1e16665694d2a8eb2d138455.getElement();
+                    const element = marker_0df17b31e80156af843cbb69b944a951.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1344,17 +1361,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_993db6ef1e16665694d2a8eb2d138455.setIcon(div_icon_1b3e571cfb6c0c7be98b538693154c3a);
+                marker_0df17b31e80156af843cbb69b944a951.setIcon(div_icon_4de7a475ec0a652a25fd8182c23da83d);
             
     
-            var marker_8a1f6b8112cb2aed4bc034d5cac3852f = L.marker(
+            var marker_6024fa195b72c364d1db42c92978f4a0 = L.marker(
                 [27.8177, -15.7649],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_6c7695c051c68a19f6ca2e3fc1a9906d = L.divIcon({
+            var div_icon_bd5f4a427cc9b8d4c94254b58647d821 = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udf3a\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -1363,24 +1380,24 @@ html, body {
 });
         
     
-        var popup_04daf92f86112046184326df1198125e = L.popup({
+        var popup_3644890a6012da20ae779cc815faccb5 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_143119ad76f5859f174e5b2bb72d4d52 = $(`<div id="html_143119ad76f5859f174e5b2bb72d4d52" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🌺             </div>              <div class="popup-title">                 Puerto de Mogán             </div>              <div class="popup-description">                 Little Venice, colourful flowers and beautiful canals.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Puerto+de+Mog%C3%A1n%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.8177,-15.7649"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_04daf92f86112046184326df1198125e.setContent(html_143119ad76f5859f174e5b2bb72d4d52);
+                var html_678da74f3b20d4d34f21c2d127444616 = $(`<div id="html_678da74f3b20d4d34f21c2d127444616" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🌺             </div>              <div class="popup-title">                 Puerto de Mogán             </div>              <div class="popup-description">                 Little Venice, colourful flowers and beautiful canals.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Puerto+de+Mog%C3%A1n%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Puerto+de+Mog%C3%A1n%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_3644890a6012da20ae779cc815faccb5.setContent(html_678da74f3b20d4d34f21c2d127444616);
             
         
 
-        marker_8a1f6b8112cb2aed4bc034d5cac3852f.bindPopup(popup_04daf92f86112046184326df1198125e)
+        marker_6024fa195b72c364d1db42c92978f4a0.bindPopup(popup_3644890a6012da20ae779cc815faccb5)
         ;
 
         
     
     
-            marker_8a1f6b8112cb2aed4bc034d5cac3852f.bindTooltip(
+            marker_6024fa195b72c364d1db42c92978f4a0.bindTooltip(
                 `<div>
                      Puerto de Mogán
                  </div>`,
@@ -1392,7 +1409,7 @@ html, body {
         
     
                 {
-                    const element = marker_8a1f6b8112cb2aed4bc034d5cac3852f.getElement();
+                    const element = marker_6024fa195b72c364d1db42c92978f4a0.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1400,17 +1417,17 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_8a1f6b8112cb2aed4bc034d5cac3852f.setIcon(div_icon_6c7695c051c68a19f6ca2e3fc1a9906d);
+                marker_6024fa195b72c364d1db42c92978f4a0.setIcon(div_icon_bd5f4a427cc9b8d4c94254b58647d821);
             
     
-            var marker_a094bfd2aa5ee48175369494aecbf3ce = L.marker(
+            var marker_0ed4403b45378a77944f02a42b2dd6ab = L.marker(
                 [27.789, -15.7219],
                 {
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            var div_icon_2dd491037b6d55b4df7e59a0d313f4ad = L.divIcon({
+            var div_icon_b126600bacf40f2c60a1b4fde5fe2c5d = L.divIcon({
   "html": "\n        \u003cdiv class=\"emoji-pin\"\u003e\n            \ud83c\udfd6\ufe0f\n        \u003c/div\u003e\n    ",
   "iconSize": [40, 40],
   "iconAnchor": [20, 20],
@@ -1419,24 +1436,24 @@ html, body {
 });
         
     
-        var popup_1bcaad20dee80e532be543ef39fc23ae = L.popup({
+        var popup_68aa012b921012820e223b3a67158fe9 = L.popup({
   "maxWidth": 260,
 });
 
         
             
-                var html_da9842f2895413cb5739da7a763c2134 = $(`<div id="html_da9842f2895413cb5739da7a763c2134" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏖️             </div>              <div class="popup-title">                 Amadores Beach             </div>              <div class="popup-description">                 Crystal-clear water and relaxing beach sunsets.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Amadores+Beach%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>              <a href="https://www.google.com/maps/dir/?api=1&destination=27.789,-15.7219"                target="_blank"                rel="noopener noreferrer"                class="popup-button direction-button">                 Get Directions ↗️             </a>          </div>     </div>`)[0];
-                popup_1bcaad20dee80e532be543ef39fc23ae.setContent(html_da9842f2895413cb5739da7a763c2134);
+                var html_32415e4ac79bc17f2c8e8e3c059237ee = $(`<div id="html_32415e4ac79bc17f2c8e8e3c059237ee" style="width: 100.0%; height: 100.0%;">         <div class="popup-card">              <div class="popup-emoji">                 🏖️             </div>              <div class="popup-title">                 Amadores Beach             </div>              <div class="popup-description">                 Crystal-clear water and relaxing beach sunsets.             </div>              <a href="https://www.google.com/maps/search/?api=1&query=Amadores+Beach%2C+Gran+Canaria%2C+Spain"                target="_blank"                rel="noopener noreferrer"                class="popup-button">                 Open in Google Maps ↗️             </a>             <a href="https://www.google.com/search?tbm=isch&q=Amadores+Beach%2C+Gran+Canaria%2C+Spain"              target="_blank"              rel="noopener noreferrer"               class="popup-button direction-button">              See Pictures 📸              </a>          </div>     </div>`)[0];
+                popup_68aa012b921012820e223b3a67158fe9.setContent(html_32415e4ac79bc17f2c8e8e3c059237ee);
             
         
 
-        marker_a094bfd2aa5ee48175369494aecbf3ce.bindPopup(popup_1bcaad20dee80e532be543ef39fc23ae)
+        marker_0ed4403b45378a77944f02a42b2dd6ab.bindPopup(popup_68aa012b921012820e223b3a67158fe9)
         ;
 
         
     
     
-            marker_a094bfd2aa5ee48175369494aecbf3ce.bindTooltip(
+            marker_0ed4403b45378a77944f02a42b2dd6ab.bindTooltip(
                 `<div>
                      Amadores Beach
                  </div>`,
@@ -1448,7 +1465,7 @@ html, body {
         
     
                 {
-                    const element = marker_a094bfd2aa5ee48175369494aecbf3ce.getElement();
+                    const element = marker_0ed4403b45378a77944f02a42b2dd6ab.getElement();
                     if (element) {
                         element.style.width = "";
                         element.style.height = "";
@@ -1456,7 +1473,7 @@ html, body {
                         element.style.marginTop = "";
                     }
                 }
-                marker_a094bfd2aa5ee48175369494aecbf3ce.setIcon(div_icon_2dd491037b6d55b4df7e59a0d313f4ad);
+                marker_0ed4403b45378a77944f02a42b2dd6ab.setIcon(div_icon_b126600bacf40f2c60a1b4fde5fe2c5d);
             
     
             L.control.fullscreen(
@@ -1466,10 +1483,10 @@ html, body {
   "titleCancel": "Exit Fullscreen",
   "forceSeparateButton": true,
 }
-            ).addTo(map_ba0377d3dd5982f9fa24f63796715220);
+            ).addTo(map_3e3f1d04ce57192a9b9d047df3776711);
         
     
-            map_ba0377d3dd5982f9fa24f63796715220.fitBounds(
+            map_3e3f1d04ce57192a9b9d047df3776711.fitBounds(
                 [[27.7695, -15.544], [27.9319, -15.3866], [27.7434, -15.5768], [27.7354, -15.5996], [27.7565, -15.5788], [28.1007, -15.4147], [28.1068, -15.4176], [28.1398, -15.4362], [28.1407, -15.4316], [27.7856, -15.7108], [27.7712, -15.6954], [27.8868, -15.566], [27.9687, -15.6127], [27.9956, -15.615], [27.9625, -15.5718], [27.8177, -15.7649], [27.789, -15.7219]],
                 {"maxZoom": 10, "padding": [35, 70]}
             );

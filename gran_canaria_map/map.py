@@ -37,6 +37,7 @@ folium.TileLayer(
 
 css = """
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&display=swap');
 
 html, body {
     margin: 0;
@@ -44,19 +45,20 @@ html, body {
     width: 100%;
     height: 100%;
     background: #07152e;
-    font-family: -apple-system, BlinkMacSystemFont,
-                 Arial, sans-serif;
+    font-family: 'Nunito', sans-serif;
 }
 
 /* Dark ocean and green terrain styling */
 .leaflet-tile-pane {
-    filter: saturate(85%)
-            brightness(105%)
-            contrast(95%);
+    filter: sepia(22%)
+            saturate(145%)
+            hue-rotate(-18deg)
+            brightness(110%)
+            contrast(92%);
 }
 
 .leaflet-container {
-    background: #101e42 !important;
+    background: #ffd9d2 !important;
 }
 
 /* White circular emoji pins */
@@ -129,7 +131,7 @@ html, body {
 
 .popup-button {
     display: block;
-    background: #1677ff;
+    background: #ff8f8f;
     color: white !important;
     padding: 12px;
     border-radius: 12px;
@@ -139,9 +141,8 @@ html, body {
 }
 
 .direction-button {
-    background: #16865b;
+    background: #ffb36b;
 }
-
 /* Location name on hover */
 .leaflet-tooltip {
     background: rgba(10, 20, 40, 0.9);
@@ -153,9 +154,10 @@ html, body {
 }
 
 /* Map controls */
-.leaflet-bar {
-    border: none !important;
-    box-shadow: 0 4px 15px #0004 !important;
+.leaflet-bar a {
+    background-color: #fff1f4 !important;
+    color: #8c4a5d !important;
+    border-color: #f4c7cf !important;
 }
 
 .leaflet-bar a {
@@ -171,26 +173,29 @@ html, body {
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
-    color: #24465b;
-    border: 1px solid #ffffff;
+    background: linear-gradient(135deg, rgba(255, 214, 224, 0.96), rgba(255, 185, 120, 0.96));
+    color: #7a3149;
+    border: 1px solid rgba(255,255,255,0.8);
     border-radius: 24px;
     padding: 14px 24px;
     text-align: center;
     pointer-events: none;
-    box-shadow: 0 5px 20px #0002;
+    box-shadow: 0 8px 24px rgba(199, 102, 99, 0.22);
     backdrop-filter: blur(15px);
     white-space: nowrap;
 }
 
 .map-heading h2 {
-    font-size: 20px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
     margin: 0;
 }
 
 .map-heading p {
     font-size: 11px;
-    color: #64748b;    
+    color: #965d67;    
     margin: 5px 0 0;
 }
 
@@ -200,15 +205,15 @@ html, body {
     left: 50%;
     transform: translateX(-50%);
     z-index: 1000;
-    background: rgba(255, 255, 255, 0.95);
-    color: #24465b;
+    background: linear-gradient(135deg, rgba(255, 224, 230, 0.96), rgba(255, 197, 135, 0.96));
+    color: #7a3149;
     border-radius: 30px;
     padding: 10px 18px;
     font-size: 12px;
     pointer-events: none;
     white-space: nowrap;
+    box-shadow: 0 8px 18px rgba(199, 102, 99, 0.16);
 }
-
 @media(max-width: 600px) {
 
     .emoji-pin {
@@ -225,7 +230,19 @@ html, body {
         padding: 10px 15px;
     }
 }
+.popup-title {
+    font-family: 'Fredoka', sans-serif;
+    font-weight: 600;
+}
 
+.map-heading p,
+.map-hint,
+.popup-description,
+.popup-button,
+.leaflet-tooltip {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 600;
+}
 </style>
 """
 
@@ -377,11 +394,10 @@ for place in locations:
     )
 
     # Google Maps directions link
-    directions_url = (
-        "https://www.google.com/maps/dir/"
-        f"?api=1&destination={place['lat']},"
-        f"{place['lng']}"
-    )
+    pictures_url = (
+    "https://www.google.com/search"
+    f"?tbm=isch&q={search_query}"
+)
 
     # Make the hotel pin black
     pin_class = (
@@ -420,12 +436,12 @@ for place in locations:
                 Open in Google Maps ↗️
             </a>
 
-            <a href="{directions_url}"
-               target="_blank"
-               rel="noopener noreferrer"
-               class="popup-button direction-button">
-                Get Directions ↗️
-            </a>
+           <a href="{pictures_url}"
+             target="_blank"
+             rel="noopener noreferrer" 
+             class="popup-button direction-button">
+             See Pictures 📸
+             </a>
 
         </div>
     """
