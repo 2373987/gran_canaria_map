@@ -514,7 +514,12 @@ holiday_map.get_root().header.add_child(
 # ==========================================
 
 output = Path(__file__).resolve().parent / "index.html"
-
+holiday_map.get_root().html.add_child(
+    Element(
+        f'<script>window.holidayMapName = "{holiday_map.get_name()}";</script>'
+        '<script type="module" src="places.js"></script>'
+    )
+)
 holiday_map.save(str(output))
 
 print("Map created successfully!")
